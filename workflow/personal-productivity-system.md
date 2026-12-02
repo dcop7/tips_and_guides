@@ -27,7 +27,7 @@ Numbers in square brackets, like [9], point to the sources in the [Appendix](#ap
   - [What GTD actually says](#what-gtd-actually-says)
   - [Capture: the step Todoist is built for](#capture-the-step-todoist-is-built-for)
   - [Clarify: verb-first naming forces the decision at capture time](#clarify-verb-first-naming-forces-the-decision-at-capture-time)
-  - [Organize: three containers, split by attention level](#organize-three-containers-split-by-attention-level)
+  - [Organize: two containers, priority for attention](#organize-two-containers-priority-for-attention)
   - [The project name in the title](#the-project-name-in-the-title)
   - [Subtasks: decompose a task, never mirror a plan](#subtasks-decompose-a-task-never-mirror-a-plan)
   - [Follow-ups: the Waiting For list without labels](#follow-ups-the-waiting-for-list-without-labels)
@@ -270,7 +270,7 @@ flowchart LR
 |---|---|---|
 | **Capture** | Collect everything that has your attention, immediately, without judging it | Todoist quick-add (actions) · Notes, one line (information) |
 | **Clarify** | Decide what each captured item actually means and what the next physical action is | Verb-first task naming (below) · a team prefix on notes |
-| **Organize** | File the clarified item where it belongs | Three containers + the project name in the title (below) · Friday triage of Notes (Part 3) |
+| **Organize** | File the clarified item where it belongs | Two containers + the project name in the title (below) · Friday triage of Notes (Part 3) |
 | **Reflect** | Review the system regularly so you keep trusting it | Daily notebook ritual + weekly review (Part 10) |
 | **Engage** | Choose what to do right now with confidence | Three saved filters (below) |
 
@@ -280,9 +280,9 @@ The entire value of GTD's capture step depends on friction being close to zero. 
 
 Todoist is used here purely as a capture-and-action engine: quick-add from any device, reliable notifications. It deliberately does **not** try to hold knowledge, context, or history — that is what Notes and the Notion databases are for (Part 3). That discipline is what keeps capture fast.
 
-**Smart Date Recognition** is what makes this concrete. Typing `Schedule vendor meeting #Work-General tomorrow at 8` into the quick-add box in one go creates a task named "Schedule vendor meeting," filed under `#Work-General`, due tomorrow at 8am — three fields filled from a single continuous line of typing, no extra clicks, no switching to a date picker mid-thought. The hyphenated project name isn't cosmetic: Todoist's quick-add reads `#ProjectName` up to the next space, so a name with a space in it breaks this one-line capture — the same reason `Work-General` and `Work-Projects` are hyphenated rather than "Work General."
+**Smart Date Recognition** is what makes this concrete. Typing `Schedule vendor meeting #Work tomorrow at 8` into the quick-add box in one go creates a task named "Schedule vendor meeting," filed under `#Work`, due tomorrow at 8am — three fields filled from a single continuous line of typing, no extra clicks, no switching to a date picker mid-thought. Container names are single words on purpose: Todoist's quick-add reads `#ProjectName` up to the next space, so a name with a space in it ("Work Projects") would break this one-line capture.
 
-A project-related capture looks the same, with the project name (below) at the end of the title: `Verify rollback test passed in staging (DB migration) #Work-Projects Wed p1`.
+A project-related capture looks the same, with the project name (below) at the end of the title: `Verify rollback test passed in staging (DB migration) #Work Wed p1`.
 
 The project and the date are both optional, not habitual: type `tomorrow at 8` only when there's a real time constraint, and leave it off otherwise — an undated task simply sits on whichever container it's filed under until it's picked up during a normal pass. Forcing a due date onto something that doesn't have one yet is false precision, the same trap avoided for Projects' Target and Roadmap's Year (Part 6), just one level further down.
 
@@ -293,47 +293,46 @@ GTD defines a "next action" as a physical, visible activity — not a topic, not
 | Instead of | Write |
 |---|---|
 | Vendor meeting | Schedule vendor meeting |
-| Cluster upgrade proposal | Review cluster upgrade proposal (k8s-upgrade) |
+| Cluster upgrade proposal | Review cluster upgrade proposal (Cluster upgrade) |
 | Roadmap slides | Update roadmap slides |
 | Waiting for Ana's numbers | Chase Ana for replication lag numbers (DB migration) |
 | Did the rollback test pass? | Verify rollback test passed in staging (DB migration) |
 
 A small, stable vocabulary of verbs keeps tasks scannable. Two of them carry most of the weight for commitments:
 
-| Verb | Means | Typical home |
-|---|---|---|
-| **Verify** | Check that something someone else owns was actually done | `#Work-Projects` |
-| **Chase** | You are waiting on someone; this is the date you'll follow up (see Follow-ups below) | `#Work-Projects` or `#Work-General` |
-| Draft · Review · Prepare · Decide | You produce or judge something | `#Work-Projects` |
-| Email · Mention · Ask · Book · Schedule · Send | A light, quick action | `#Work-General` |
+| Verb | Means |
+|---|---|
+| **Verify** | Check that something someone else owns was actually done |
+| **Chase** | You are waiting on someone; this is the date you'll follow up (see Follow-ups below) |
+| Draft · Review · Prepare · Decide | You produce or judge something |
+| Email · Mention · Ask · Book · Schedule · Send | A light, quick action |
 
 This single habit — always start with a verb — does most of the "Clarify" work for you, right at the moment of capture, so nothing sits half-formed on the list.
 
-### Organize: three containers, split by attention level
+### Organize: two containers, priority for attention
 
 Todoist's "Projects" feature just means a simple container here — a folder to file a task into, nothing more. That's different from "a Project" in the GTD or PARA sense (a multi-step initiative with a defined outcome and an end date), which lives in Notion instead (Part 8). The word never carries that heavier meaning inside Todoist.
 
-The split between the two work containers follows one question — **what happens if I forget this?**
+| Container | What goes in |
+|---|---|
+| `#Work` | Every action or reminder about work |
+| `#Personal` | Anything outside work |
 
-| Container | Attention level | What goes in | If you forget it... |
-|---|---|---|---|
-| `#Personal` | — | Anything outside work | — |
-| `#Work-General` | Light | Reminders: talk to someone, send an email, mention something, book a room | Little breaks |
-| `#Work-Projects` | High | Commitments and verifications: things that must be delivered, checked or chased for a project | Something breaks, or someone is let down |
+**The rule that decides whether something belongs in Todoist at all:** *does it need me to do something, or to remind me of something?* Yes → Todoist. No → it is information (Notes) or the state of a project (the Projects database, Part 8). A project with nothing to do right now has no task, and that is normal — the Projects database tracks it, with a date to look at it again (Part 8).
 
-And the rule that makes it mechanical, so nobody has to judge "is this important enough?" at capture time:
+**Attention is not a container.** An earlier version of this system split work in two, by "how bad is it if I forget this?". In practice that recreated the project list inside Todoist, even for projects with no action to take. Two things do that job with one decision less at capture time:
 
-> **Is it part of a project I track in Notion, or a commitment I must not drop?** Yes → `#Work-Projects`, with the project name at the end of the title. No → `#Work-General`.
+- the **priority flag** (below) marks what must not be dropped;
+- the **project name in the title** (next section) lets search group everything about a project.
 
-Short enough to use as each Todoist container's own description field:
+Short enough to use as each container's description field:
 
 | Container | Description |
 |---|---|
+| `#Work` | Actions and reminders about work. Project name at the end of the title when it belongs to a project |
 | `#Personal` | Anything outside work |
-| `#Work-General` | Light reminders, no project |
-| `#Work-Projects` | Commitments and checks — project name at the end of the title |
 
-Three containers, all flat. No sub-projects, no nesting. The free plan allows five active personal projects [25][27], so this leaves two spare. No Labels are used at all: the project name in the title does the job a label would, as plain text, with no schema to maintain. A delegated or stalled task is caught by the `Chase` convention and the Friday review instead (below, and Part 10).
+Two containers, both flat. No sub-projects, no nesting. The free plan allows five active personal projects [25][27], so this leaves three spare. No Labels are used at all: the project name in the title does the job a label would, as plain text, with no schema to maintain. A delegated or stalled task is caught by the `Chase` convention and the weekly review instead (below, and Part 10).
 
 ### The project name in the title
 
@@ -349,13 +348,13 @@ Search then does the grouping:
 
 | Search for `migration` in... | Returns |
 |---|---|
-| Todoist (search bar, or `search: migration`) [26] | Every open task whose title contains the word, across both work containers |
+| Todoist (search bar, or `search: migration`) [26] | Every open task whose title contains the word |
 | Notion (search) | The project row, and the notes and meeting entries that mention it |
 
 Rules, kept deliberately loose:
 
 - **Use words you would naturally type.** Any whole word from the project's name works as a search term, so you never need to remember an exact code. Search in Notion matches whole words only (tested), so `migration` finds `DB migration`; a fragment such as `migr` would not.
-- **Forgot the name? Don't stop.** Capture the task without it (`#Work-General` if unsure) and add the name at the weekly review, or search a word you remember from the task. The Projects database, one of your Favorites, is the list of names.
+- **Forgot the name? Don't stop.** Capture the task without it and add the name at the weekly review, or search a word you remember from the task. The Projects database, one of your Favorites, is the list of names.
 - **Renaming a project costs only search grouping.** Old titles stay readable; they just stop appearing under the new word.
 - A system or ongoing area may get a name too (`Core DB`, `Compliance`) if you keep writing it in tasks and notes. If it has none, nothing breaks.
 - There is no link *from* Notion *to* Todoist. Nobody opens a project page wondering which tasks exist; they open Todoist and search the name (Part 11, principle 7).
@@ -399,13 +398,13 @@ In this system that is a task starting with **`Chase`**:
 | You asked Ana for numbers | `Chase Ana for replication lag numbers (DB migration)` — due the day you'll ask again |
 | Waiting on a vendor | `Chase Vendor X for the audit report (Access review)` |
 | You delegated a doc | `Chase Elena for the template spec draft (CI revamp)` |
-| Something small, no project | `Chase facilities about the room booking` (in `#Work-General`) |
+| Something small, no project | `Chase facilities about the room booking` |
 
 When the thing arrives, close the task. When the date comes and it hasn't, the task is your nudge — send the message and move the date. No `@waiting` label is needed: the third saved filter (below) lists every `Chase` task in one place, and the Friday review scans it.
 
 ### Priority: only when it's actually true
 
-Todoist has four priority levels, and `P4` — no flag at all — is the state every task starts in. It should stay that way for almost everything. Mark `P1`, `P2`, or `P3` only when something is genuinely more urgent than the rest of the list, typed inline the same way as a project tag or a date (`p1` while capturing sets it directly). Applied as a habit to every task, priority would just recreate the "everything is important" noise it exists to cut through — most days, nothing gets flagged, and that's the system working, not something missing.
+Todoist has four priority levels, and `P4` — no flag at all — is the state every task starts in. It should stay that way for almost everything. Mark `P1`, `P2`, or `P3` only when something is genuinely more urgent than the rest of the list — or is a commitment you must not drop (this is what a separate "important" container used to do), typed inline the same way as a project tag or a date (`p1` while capturing sets it directly). Applied as a habit to every task, priority would just recreate the "everything is important" noise it exists to cut through — most days, nothing gets flagged, and that's the system working, not something missing.
 
 This doesn't compete with the Big 3 (Part 2). Big 3 is which three things get today's attention, decided fresh each morning; Priority is a property on the task itself, useful the moment you're scanning a longer list and want the genuinely urgent items to stand out from everything that's merely due.
 
@@ -419,7 +418,7 @@ The free plan allows exactly three saved filters [26][27], so these three use ev
 
 ### Optional: the parent-task pattern for crowded projects
 
-By default there is **no** parent task per project: tasks carry the project name and search groups them. The older pattern — one undated parent task per `Now` project in `#Work-Projects`, holding subtasks — is kept as an option for the rare project that has **five or more open tasks in parallel** and needs them grouped on screen.
+By default there is **no** parent task per project: tasks carry the project name and search groups them. The older pattern — one undated parent task per `Now` project in `#Work`, holding subtasks — is kept as an option for the rare project that has **five or more open tasks in parallel** and needs them grouped on screen.
 
 If you use it, keep its rules tight:
 
@@ -433,7 +432,7 @@ The cost is a second place to keep in sync by hand (create, check off, strip dat
 ### Example
 
 ```
-#Work-Projects
+#Work
 ☐ Verify rollback test passed in staging (DB migration)      Wed  p1
 ☐ Ask Cobalt for a 4h deploy freeze before rehearsal (DB migration)   Tue
 ☐ Prepare cutover runbook (DB migration)                     Fri
@@ -442,8 +441,6 @@ The cost is a second place to keep in sync by hand (create, check off, strip dat
     ☐ Review with the Atlas on-call
 ☐ Chase Ana for replication lag numbers (DB migration)       Tue
 ☐ Chase Elena for the template spec draft (CI revamp)        Fri
-
-#Work-General
 ☐ Email Ana about the offsite agenda                          today
 ☐ Mention the freeze window to Team Beacon at Thursday sync   Thu
 ☐ Book a room for quarterly planning
@@ -452,7 +449,7 @@ The cost is a second place to keep in sync by hand (create, check off, strip dat
 ☐ Book car service appointment                                Sat
 ```
 
-Four things to notice. Every `#Work-Projects` title ends with a project name and every `#Work-General` title doesn't — that's the whole routing rule. Subtasks appear under exactly one task, the one being worked on. Both `Chase` tasks have the date of the *next nudge*. And priority appears once: most days, nothing is flagged.
+Three things to notice. Tasks about a project end with its name; the others don't, and nothing else distinguishes them — one list, one decision. Subtasks appear under exactly one task, the one being worked on. And both `Chase` tasks have the date of the *next nudge*. Priority appears once: most days, nothing is flagged. A project with no task today (say, one in `Next`) simply doesn't appear here; it lives in the Projects database.
 
 ---
 
@@ -526,7 +523,7 @@ The fix follows two rules from the literature. GTD says to **minimize capture lo
 |---|---|---|
 | Holds | Things to do, chase, verify | Things heard, decided, learned |
 | One item is | A task with a verb | A one-line row with a title that stands alone |
-| Organized by | Container + project name | Team + search (and tags, sometimes) |
+| Organized by | Container (Work / Personal) + project name | Team + search (and tags, sometimes) |
 | Cleared when | Done | Never — it's a record; only tossed notes are deleted |
 | Reviewed | Daily (filters) + Friday | Friday triage (≤ 5 min) |
 
@@ -943,6 +940,8 @@ There is deliberately **no Status field**. "Which notes haven't I processed?" is
 | Status | Select | `Now` · `Next` · `Later` · `On Hold` · `Done` — see below |
 | Priority | Select | Optional — `P1` · `P2` · `P3`, blank by default. Mirrors Todoist's own Priority: only set when one `Now` Project is genuinely more urgent than the rest, not as a habit |
 | Target | Text | Optional — use for a meaningful target or timeframe (e.g. "2027", "Q2 2027", "Dec 2026") |
+| Next check | Date | Optional — the next date you want to *look* at this project again. Different from Target (when it should finish). See *Keeping projects visible without tasks* below |
+| Check | Formula | Shows ⚠️ when `Next check` has passed and the project isn't `Done`: `if(and(!empty(prop("Next check")), prop("Next check") < now(), prop("Status") != "Done"), "⚠️", "")` [52]. Put it as the first column of the main view |
 | Risk | Select | 🟢 · 🟠 · 🔴 |
 | Team | Relation → Teams | Multi-relation for projects spanning several teams; `Org-wide` for team-agnostic ones |
 | Tracker | URL | Link to the ticketing system, if applicable |
@@ -974,6 +973,28 @@ Document       A sub-page for the document being prepared, if there is one
 `On Hold` and `Done` aren't part of Bastow's original three-horizon model — they're practical additions for tracking real, individual work, where "paused because blocked" and "finished" both need to be visible states, not just implied by absence from the other three.
 
 An `On Hold` project keeps no actionable tasks in Todoist except `Chase` tasks: the thing it's waiting for is the only live item.
+
+### Keeping projects visible without tasks in Todoist
+
+Todoist holds only actions and reminders (Part 1), so a project can have no task at all and still be alive. The risk is that it quietly rots. The Projects database covers that with **one date and one formula**, checked in the weekly review (Part 10):
+
+| Piece | What it does |
+|---|---|
+| **Next check** | You set it when you move a project to `Now` or `Next`, or whenever you look at it: "I want to see this again on…" |
+| **Check** (⚠️) | Appears when that date has passed and the project isn't `Done`. Nothing notifies you; the weekly review opens the database, so you see it there |
+
+Every ⚠️ ends in one of three ways: **set a new date**, **clear the date** (nothing to watch), or **change the status** (`On Hold` or `Done`).
+
+**The rule that closes the gap:** every `Now` project has either an open task in Todoist or a future `Next check`. A `Now` project with neither is the one that nobody will notice.
+
+**Where the line is between the two tools:**
+
+| Need | Where |
+|---|---|
+| To be nudged at a specific time | A Todoist task with a date and time |
+| To look at a project during the weekly review | `Next check` in Notion |
+
+> **[Assumption to verify]** The formula follows the pattern in Notion's own help page [52] but hasn't been tested in-app. A date without a time should start showing ⚠️ on the day itself; confirm it behaves that way.
 
 ### Teams
 *Directly inside Areas. Favorited — the relational hub described in Part 7.*
@@ -1301,7 +1322,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | **Tasks** | Open *Due in 7 days*. Overdue: do, reschedule or delete. **Capacity check:** more than about 15 tasks? Move the least important to a later week *before* adding anything new | 3 |
 | 2 | **Follow-ups** | Open *Follow-ups*. Send the nudges that are due, set the next date, close what arrived | 2 |
-| 3 | **Projects** | For each `Now` project: update its Status, search its name in the task list, confirm at least one open task. If none: add the next action, or set `On Hold` / `Done` | 3 |
+| 3 | **Projects** | Open Projects. Resolve every ⚠️: new `Next check`, clear it, or set `On Hold` / `Done`. Each `Now` project must have an open task (search its name in the task list) or a future `Next check` | 3 |
 | 4 | **New notes** | Open *No team*. One fate per row: Keep / Act / Toss / Graduate (Part 3) | 4 |
 | 5 | **Old notes** | Open *Review* (notes 30–37 days old). One fate per row: File / Leave / Archive (Part 3) | 3 |
 | 6 | **Next week** | Look at the calendar and *Due in 7 days*. Choose the one thing for a **protected focus block of 30+ minutes** and book it | 3 |
@@ -1314,7 +1335,7 @@ flowchart LR
 Weekly review — 20 min, phone away
 1. Tasks (3): filter "Due in 7 days". Overdue: do / reschedule / delete. More than ~15? Push the least important out first.
 2. Follow-ups (2): filter "Follow-ups". Send due nudges, set next date, close what arrived.
-3. Projects (3): each project in "Now": update Status, search its name in Todoist, at least one open task? If not: add the next action or set On Hold / Done.
+3. Projects (3): Notion Projects. Resolve each warning sign in Check: new Next check date / clear it / set On Hold or Done. Each project in Now needs an open task (search its name in Todoist) or a future Next check.
 4. New notes (4): Notes > "No team". Keep (set Team) / Act (task) / Toss (delete) / Graduate (database row).
 5. Old notes (3): Notes > "Review". File into its page / Leave / Archive (tick Archived).
 6. Next week (3): calendar + "Due in 7 days". Pick ONE thing for a 30+ min focus block and book it.
@@ -1443,6 +1464,7 @@ Treat the optional databases there as samples of the structures in Part 9 — no
 | [49] | Notion dashboards (global filters; Business plan and above) — https://matthiasfrank.de/en/notion-dashboards-database-view/ | Dashboard filters |
 | [50] | Notion: links and backlinks — https://www.notion.com/en-gb/help/create-links-and-backlinks | Backlinks from @-mentions |
 | [51] | How to combine databases in Notion — https://www.bardeen.ai/answers/how-to-combine-databases-in-notion | No native union |
+| [52] | Notion: intro to formulas (example: mark overdue when the date has passed and Status is not Done) — https://www.notion.com/help/formulas | The Check formula |
 | [44] | Free task managers compared — https://super-productivity.com/blog/best-free-online-task-managers-2026/ | Free Todoist includes recurring tasks |
 
 **Background reading** (videos, read as summaries): Notion quick-capture workflow, KB Creative — https://m.youtube.com/watch?v=HzvWHZvIwPSY [37]; Thomas Frank, *The Ultimate Second Brain Setup in Notion* — https://www.recall.it/summary/thomas-frank-explains/the-ultimate-second-brain-setup-in-notion [38]; Tiago Forte's official Notion setup — https://podwise.ai/episodes/7271854 [39].
@@ -1460,6 +1482,7 @@ None of these blocks the system; each has a fallback.
 | 5 | The Android Page widget opens the Notes database directly (no quick-note widget action is documented) | Favorites widget → Notes → **New** |
 | 6 | "Move to" a different database keeps property values | Copy the title and paste it as a new row |
 | 8 | Notion search matches only whole words ("tes" did not find "test") — whether a "Title contains" view filter matches part of a word | Use whole-word titles; project names as ordinary words; filter the view by tag or team |
+| 10 | The `Check` formula (⚠️ when `Next check` has passed) works as written, including on the day itself for a date without a time | Adjust the comparison, e.g. with `dateBetween(now(), prop("Next check"), "days") > 0` to warn only after the day |
 | 9 | The linked-view filter on a template (Team contains the template page) works in your Notion version, and whether a "this page" filter option exists; whether existing team pages need the views copied by hand | Add the views to each team page and edit the filter once per team |
 | 7 | Whether free Todoist notifies at a task's due time (newer sources say yes, older say no) | Check in the app; rely on the *Due in 7 days* filter |
 
