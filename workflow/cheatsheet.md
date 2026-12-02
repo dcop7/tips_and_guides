@@ -60,20 +60,20 @@ flowchart TD
 
 | Element | Value |
 |---|---|
-| Containers | `#Personal` · `#Work-General` · `#Work-Projects` |
-| Routing rule | **Part of a project I track, or a commitment I must not drop?** Yes → `#Work-Projects` (project name at the end of the title). No → `#Work-General` |
+| Containers | `#Personal` · `#Work` (single words, so quick-add reads them) |
+| What goes in | **Only things that need an action or a reminder.** A project with nothing to do today has no task |
+| Project name | At the end of the title when it belongs to a project, optional |
 | Naming | Start with a verb |
 | Follow-ups | Start with **Chase** and give a date |
-| Priority | `p1`–`p3` only when true |
+| Priority | `p1`–`p3` only when true — also marks commitments you must not drop (replaces a separate "important" container) |
 | Labels | None |
 
-| Container | For | Example |
-|---|---|---|
-| `#Work-Projects` | Commitments and checks that need attention | `Verify rollback test passed in staging (DB migration)` |
-| `#Work-General` | Light reminders | `Email Ana about the offsite agenda` |
-| `#Personal` | Outside work | `Renew gym membership` |
+| Container | Example |
+|---|---|
+| `#Work` | `Verify rollback test passed in staging (DB migration) p1` · `Email Ana about the offsite agenda` |
+| `#Personal` | `Renew gym membership` |
 
-**Project name:** no code to memorise. Put the project's own name, as you'd say it, in brackets at the end of the title: `(DB migration)`. Forgot it? Capture without it and add it on Friday, or search any word you remember. Search is whole-word, so use real words.
+**Project name:** no code to memorise. Put the project's own name, as you'd say it, in brackets at the end of the title: `(DB migration)`. Forgot it? Capture without it and add it at the weekly review, or search any word you remember. Search is whole-word, so use real words.
 
 **Three saved filters**
 
@@ -92,11 +92,13 @@ flowchart TD
     ☐ Review with the Atlas on-call
 ```
 
-**Quick-add:** `Chase Ana for replication lag numbers (DB migration) #Work-Projects tue`
+**Quick-add:** `Chase Ana for replication lag numbers (DB migration) #Work tue`
 
 > **Verify in-app:** free-plan subtask due dates; project-name search in Todoist. See "Things to verify" in the full document.
 
 ---
+
+**Projects without tasks:** Todoist holds only actions. A project's *Next check* date (Notion) shows ⚠️ in the **Check** column once it has passed; resolve each ⚠️ in the weekly review — new date, clear the date, or set `On Hold` / `Done`. Every `Now` project needs an open task or a future `Next check`. Need a nudge at a specific time? Make it a Todoist task.
 
 ## Notebook
 
@@ -152,7 +154,7 @@ flowchart LR
 | **Leave** | Useful, nowhere better yet | Nothing |
 | **Archive** | Done, outdated, replaced | Tick **Archived** (checkbox field): hidden from views, still found by search |
 
-Hesitating more than five seconds? **Keep** and set the team. The **Org-wide** team row exists so every note can leave the queue.
+Hesitating more than five seconds? **Keep** and set the team. The **Org-wide** team row exists so every note can leave the queue — and the same row is used in every database, so *Team is empty* always means *forgot*.
 
 ---
 
@@ -246,8 +248,8 @@ graph TD
 | Database | Key fields | One-liner |
 |---|---|---|
 | **Notes** | Team, Tags, Created | The information inbox |
-| **Projects** | Status, Priority, Risk, Team, Target, Tracker | Anything with an end; default page template |
-| **Teams** | Name, Full name | The hub; includes **Org-wide** |
+| **Projects** | Status, Priority, Risk, Team, Target, **Next check**, **Check** (⚠️), Tracker | Anything with an end; default page template |
+| **Teams** | Name, Full name | The hub; includes **Org-wide**. Every row in every database has a team (`Org-wide` if for all) |
 | **Persons** | Team, Role, Last 1:1 | Who you work with |
 | **1:1 Meetings** | Person | One page per person, grows forever |
 | **Meetings** | Type, Project, Team | One row per series |
@@ -310,7 +312,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | **Tasks** | *Due in 7 days*: do / reschedule / delete overdue. **Capacity check:** over ~15? push the least important out | 3 |
 | 2 | **Follow-ups** | Send due nudges, set next date, close what arrived | 2 |
-| 3 | **Projects** | Each `Now`: update Status, search its name, ≥1 open task? If not add one or set `On Hold` / `Done` | 3 |
+| 3 | **Projects** | Resolve each ⚠️: new `Next check` / clear it / `On Hold` or `Done`. Each `Now` needs an open task or a future `Next check` | 3 |
 | 4 | **New notes** | *No team*: Keep / Act / Toss / Graduate | 4 |
 | 5 | **Old notes** | *Review* (30–37 days old): File / Leave / Archive | 3 |
 | 6 | **Next week** | Pick ONE thing for a 30+ min focus block; book it | 3 |
@@ -347,6 +349,6 @@ flowchart LR
 | Notes (Tue) | `Decision: all new services publish to the Event Bus (Event Bus upgrade)` |
 | Friday triage | Graduate → Decisions row `Accepted` |
 | Projects | `Event Bus upgrade` moves `Next` → `Now` |
-| Todoist | `Draft the event contract template (Event Bus upgrade)` in `#Work-Projects` |
-| Todoist | `Chase Vendor X for the audit report (Access review)` in `#Work-Projects`, shown by the Follow-ups filter |
+| Todoist | `Draft the event contract template (Event Bus upgrade)` in `#Work` |
+| Todoist | `Chase Vendor X for the audit report (Access review)` in `#Work`, shown by the Follow-ups filter |
 | Notebook | `→ Draft the event contract template (Event Bus upgrade)` |
