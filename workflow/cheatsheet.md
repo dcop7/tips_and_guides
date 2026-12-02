@@ -98,7 +98,7 @@ flowchart TD
 
 ---
 
-**Projects without tasks:** Todoist holds only actions. A project's *Next check* date (Notion) shows ⚠️ in the **Check** column once it has passed; resolve each ⚠️ in the weekly review — new date, clear the date, or set `On Hold` / `Done`. Every `Now` project needs an open task or a future `Next check`. Need a nudge at a specific time? Make it a Todoist task.
+**Projects without tasks:** Todoist holds only actions. A project's *Next check* date (Notion) shows ⚠️ in the **Check** column once it has passed; colour the view's rows when **Check** is not empty (view settings → Conditional color), so a warning is impossible to miss; resolve each ⚠️ in the weekly review — new date, clear the date, or set `On Hold` / `Done`. Every `Now` project needs an open task or a future `Next check`. Need a nudge at a specific time? Make it a Todoist task.
 
 ## Notebook
 
@@ -248,7 +248,7 @@ graph TD
 | Database | Key fields | One-liner |
 |---|---|---|
 | **Notes** | Team, Tags, Created | The information inbox |
-| **Projects** | Status, Priority, Risk, Team, Target, **Next check**, **Check** (⚠️), Tracker | Anything with an end; default page template |
+| **Projects** | **Check** (⚠️), Status, Priority, Next check, Target date, Team | Anything with an end; default page template |
 | **Teams** | Name, Full name | The hub; includes **Org-wide**. Every row in every database has a team (`Org-wide` if for all) |
 | **Persons** | Team, Role, Last 1:1 | Who you work with |
 | **1:1 Meetings** | Person | One page per person, grows forever |
