@@ -326,15 +326,17 @@ Sep 3
 
 ### Projects database
 
-| Name | Status | Priority | Target | Risk | Team | Tracker |
-|---|---|---|---|---|---|---|
-| DB migration | **Now** | P1 | Q1 2027 | 🟠 | Atlas | PLAT-120 |
-| CI revamp | **Now** | — | Dec 2026 | 🟢 | Cobalt | PLAT-98 |
-| Event Bus upgrade | Next | — | Q1 2027 | 🟢 | Atlas, Beacon | PLAT-131 |
-| SLO rollout | Next | — | Q2 2027 | 🟢 | Atlas, Cobalt | PLAT-140 |
-| Cost review | Later | — | — | 🟢 | Org-wide | — |
-| Access review | On Hold | — | Nov 2026 | 🟠 | Atlas | PLAT-105 |
-| DR test | Done | — | Sep 2026 | 🟢 | Atlas | PLAT-77 |
+| Check | Name | Status | Priority | Target | Next check | Risk | Team | Tracker |
+|---|---|---|---|---|---|---|---|---|
+| | DB migration | **Now** | P1 | Q1 2027 | Oct 30 | 🟠 | Atlas | PLAT-120 |
+| | CI revamp | **Now** | — | Dec 2026 | Nov 3 | 🟢 | Cobalt | PLAT-98 |
+| | Event Bus upgrade | Next | — | Q1 2027 | Nov 6 | 🟢 | Atlas, Beacon | PLAT-131 |
+| ⚠️ | SLO rollout | Next | — | Q2 2027 | **Oct 23** | 🟢 | Atlas, Cobalt | PLAT-140 |
+| | Cost review | Later | — | — | — | 🟢 | Org-wide | — |
+| | Access review | On Hold | — | Nov 2026 | Nov 2 | 🟠 | Atlas | PLAT-105 |
+| | DR test | Done | — | Sep 2026 | — | 🟢 | Atlas | PLAT-77 |
+
+The **Check** column is a formula: ⚠️ when *Next check* has passed and the project isn't `Done`. On Monday Oct 26 only *SLO rollout* shows it (its date was Oct 23). Notice that `Event Bus upgrade`, `SLO rollout` and `Cost review` have **no task in Todoist** — they are `Next` or `Later`, so there is nothing to do yet. That is normal; the Projects database holds them, and the weekly review resolves the ⚠️.
 
 Views: **Active** (`Status is not Done`, grouped by Status) · **Done** (a running record) · **By team**.
 
@@ -600,34 +602,32 @@ The point of the radar is the last row: `Hold` means "don't start new uses", eve
 ### Monday morning, Oct 26
 
 ```
-#Work-Projects
+#Work
+☐ Send the offsite headcount to facilities                                 Fri Oct 23   ⚠ overdue
+☐ Email Ana about the offsite agenda                                       Mon Oct 26
 ☐ Ask Cobalt for a 4h deploy freeze before rehearsal (DB migration)        Tue Oct 27
 ☐ Chase Ana for replication lag numbers (DB migration)                     Tue Oct 27
+☐ Ask Ana about pairing on warehouse snapshots                             Tue Oct 27
 ☐ Verify rollback test passed in staging (DB migration)                    Wed Oct 28   p1
+☐ Book a room for quarterly planning                                       Wed Oct 28
+☐ Mention the freeze window to Team Beacon at the Thursday sync            Thu Oct 29
 ☐ Prepare cutover runbook (DB migration)                                   Fri Oct 30
     ☐ Collect failover steps from Ana
     ☐ Draft the runbook
     ☐ Review with the Atlas on-call
 ☐ Chase Elena for the template spec draft (CI revamp)                      Fri Oct 30
-☐ Verify new runner images pass smoke tests (CI revamp)                    Tue Nov 3
-☐ Chase Vendor X for the audit report (Access review)                      Mon Nov 2
-☐ Chase procurement for the Vendor X renewal terms (Access review)         Tue Nov 3
-
-#Work-General
-☐ Send the offsite headcount to facilities                                 Fri Oct 23   ⚠ overdue
-☐ Email Ana about the offsite agenda                                       Mon Oct 26
-☐ Ask Ana about pairing on warehouse snapshots                             Tue Oct 27
-☐ Book a room for quarterly planning                                       Wed Oct 28
-☐ Mention the freeze window to Team Beacon at the Thursday sync            Thu Oct 29
 ☐ Update the on-call handoff doc with DB failover steps                    Fri Oct 30
 ☐ Weekly review                                          ↻ every Friday 15:00   Fri Oct 30
+☐ Chase Vendor X for the audit report (Access review)                      Mon Nov 2
+☐ Verify new runner images pass smoke tests (CI revamp)                    Tue Nov 3
+☐ Chase procurement for the Vendor X renewal terms (Access review)         Tue Nov 3
 
 #Personal
 ☐ Book car service appointment                                             Sat Oct 31
 ☐ Renew gym membership                                                     Fri Nov 6
 ```
 
-Rule that decides the container: **is it part of a project I track, or a commitment I must not drop?** Yes → `#Work-Projects`, with the project name at the end of the title. No → `#Work-General`.
+One list for work. What decides whether something is here is simple: **does it need an action or a reminder?** If it belongs to a project, the project name ends the title; the `p1` flag marks the one thing that must not slip. Projects with nothing to do today (*Event Bus upgrade*, *SLO rollout*, *Cost review*) have no task at all.
 
 ### The three saved filters
 
@@ -643,11 +643,11 @@ Rule that decides the container: **is it part of a project I track, or a commitm
 
 | You type | Result |
 |---|---|
-| `Chase Ana for replication lag numbers (DB migration) #Work-Projects tue` | Follow-up in Projects, due Tuesday |
-| `Email Ana about the offsite agenda #Work-General today` | Light reminder, due today |
-| `Verify rollback test passed in staging (DB migration) #Work-Projects wed p1` | Commitment with priority |
+| `Chase Ana for replication lag numbers (DB migration) #Work tue` | Follow-up, due Tuesday |
+| `Email Ana about the offsite agenda #Work today` | Light reminder, due today |
+| `Verify rollback test passed in staging (DB migration) #Work wed p1` | Commitment with priority |
 | `Renew gym membership #Personal fri` | Personal, due Friday |
-| `Weekly review #Work-General every friday at 15:00` | The recurring review; its description is the agenda |
+| `Weekly review #Work every friday at 15:00` | The recurring review; its description is the agenda |
 
 ### When a task gets subtasks
 
@@ -704,7 +704,7 @@ The page dies at midnight. Nothing is migrated.
 | 08:45 | Morning, 2 min: *Due in 7 days* (13 tasks). Pick the Big 3 | Notebook |
 | 10:30 | Corridor: Chloe says a new monthly batch job starts in March, doubles load | **Notes**: `Beacon: new monthly batch job starts in March, doubles warehouse load (warehouse)` |
 | 11:00 | Platform weekly sync | The meeting's page, one dated entry |
-| 14:15 | Asked to warn Beacon about the freeze | Todoist: `Mention the freeze window to Team Beacon at the Thursday sync #Work-General Thu` |
+| 14:15 | Asked to warn Beacon about the freeze | Todoist: `Mention the freeze window to Team Beacon at the Thursday sync #Work Thu` |
 | 17:30 | Close the day: `✓` `→` `✕` | Notebook |
 
 ### Tuesday, Oct 27
@@ -741,7 +741,7 @@ Run from the recurring task `Weekly review`, whose description is the agenda.
 |---|---|---|---|---|
 | 1 | **Tasks** | Two tasks slipped; about 12 in *Due in 7 days*, under the ~15 rule of thumb | Moved both to Monday | 3 |
 | 2 | **Follow-ups** | Elena still hasn't sent the template spec | Message her; task → Tue Nov 3 | 2 |
-| 3 | **Projects** | `DB migration`, `CI revamp`: search the name → tasks exist ✓. `Access review` (On Hold): two `Chase` ✓. `Event Bus upgrade`: Decision accepted → `Next` → `Now`; first task created | Statuses updated | 3 |
+| 3 | **Projects** | `DB migration`, `CI revamp`: search the name → tasks exist ✓. `Access review` (On Hold): two `Chase` ✓. **⚠️ on `SLO rollout`** (Next check was Oct 23): nothing to do before January → new date Dec 4. `Event Bus upgrade`: Decision accepted → `Next` → `Now`; first task created, *Next check* Nov 6 kept | Statuses and dates updated | 3 |
 | 4 | **New notes** | 9 new rows in *No team* | 5 Keep · 2 Act · 1 Graduate · 1 Toss | 4 |
 | 5 | **Old notes** | *Review* is empty: the system is only five weeks old, so no note is 30 days old yet | Nothing to do (first slice arrives Nov 13) | 0 |
 | 6 | **Next week** | Calendar is full Wednesday and Thursday | Book Tuesday 14:00–14:45 as the focus block for the cutover runbook | 3 |
@@ -823,8 +823,9 @@ Run these inside the weekly review (items 1–5) or whenever something feels off
 |---|---|---|---|
 | Notes queue | View *No team* | 0 rows after Friday | Triage (Keep when in doubt) |
 | Stale follow-ups | Filter `search: Chase` and `overdue` | None overdue | Message, reschedule, or drop |
-| Orphan tasks | Open `#Work-Projects`; any title without a project name? | None | Add the project name, or move to `#Work-General` |
-| Dead projects | Each `Now` project: search the project name | At least one open task | Create the next task, or move to `On Hold` |
+| Orphan tasks | Search `#Work` for tasks that clearly belong to a project but lack its name | None | Add the project name |
+| Unwatched projects | Each `Now` project in Notion | An open task (search its name) **or** a future *Next check* | Create the next task, set a date, or move to `On Hold` |
+| Warnings | Projects database, **Check** column | No ⚠️ left after the weekly review | New date, clear it, or `On Hold` / `Done` |
 | Stale services | Service Catalog sorted by `Last edited time` asc | Oldest under ~6 months | Review or set `Deprecated` |
 | Open high risks | Risks and Debt: Open and High impact | Each has an action, `Accepted`, or `Closed` | Decide |
 | SLO gaps | Service Catalog: Critical and SLO = Missing | 0 rows | Draft the SLO |
