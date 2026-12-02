@@ -326,24 +326,24 @@ Sep 3
 
 ### Projects database
 
-| Check | Name | Status | Priority | Target | Next check | Risk | Team | Tracker |
-|---|---|---|---|---|---|---|---|---|
-| | DB migration | **Now** | P1 | Q1 2027 | Oct 30 | 🟠 | Atlas | PLAT-120 |
-| | CI revamp | **Now** | — | Dec 2026 | Nov 3 | 🟢 | Cobalt | PLAT-98 |
-| | Event Bus upgrade | Next | — | Q1 2027 | Nov 6 | 🟢 | Atlas, Beacon | PLAT-131 |
-| ⚠️ | SLO rollout | Next | — | Q2 2027 | **Oct 23** | 🟢 | Atlas, Cobalt | PLAT-140 |
+| Name | Check | Status | Priority | Next check | Target date | Team |
+|---|---|---|---|---|---|---|
+| DB migration | | **Now** | P1 | Oct 30 | Q1 2027 | Atlas |
+| CI revamp | | **Now** | — | Nov 3 | Dec 2026 | Cobalt |
+| Event Bus upgrade | | Next | — | Nov 6 | Q1 2027 | Atlas, Beacon |
+| SLO rollout | ⚠️ | Next | — | **Oct 23** | Q2 2027 | Atlas, Cobalt |
 | | Cost review | Later | — | — | — | 🟢 | Org-wide | — |
-| | Access review | On Hold | — | Nov 2026 | Nov 2 | 🟠 | Atlas | PLAT-105 |
-| | DR test | Done | — | Sep 2026 | — | 🟢 | Atlas | PLAT-77 |
+| Access review | | On Hold | — | Nov 2 | Nov 2026 | Atlas |
+| DR test | | Done | — | — | Sep 2026 | Atlas |
 
-The **Check** column is a formula: ⚠️ when *Next check* has passed and the project isn't `Done`. On Monday Oct 26 only *SLO rollout* shows it (its date was Oct 23). Notice that `Event Bus upgrade`, `SLO rollout` and `Cost review` have **no task in Todoist** — they are `Next` or `Later`, so there is nothing to do yet. That is normal; the Projects database holds them, and the weekly review resolves the ⚠️.
+The **Check** column is a formula: ⚠️ when *Next check* has passed and the project isn't `Done`. The **Active** view has a Conditional color rule — `Check` is not empty → light red background — so on that Monday the whole *SLO rollout* row is red. On Monday Oct 26 only *SLO rollout* shows it (its date was Oct 23). Notice that `Event Bus upgrade`, `SLO rollout` and `Cost review` have **no task in Todoist** — they are `Next` or `Later`, so there is nothing to do yet. That is normal; the Projects database holds them, and the weekly review resolves the ⚠️.
 
 Views: **Active** (`Status is not Done`, grouped by Status) · **Done** (a running record) · **By team**.
 
 ### Project page: Core DB migration (Now · P1)
 
 ```
-DB MIGRATION      Now · P1 · Atlas · Risk 🟠 · PLAT-120
+DB MIGRATION      Now · P1 · Atlas
 
 Objective     Core DB on managed PostgreSQL 16, ≤ 10 min downtime at cutover.
 Context       Self-hosted cluster goes out of support Q2 2027. Beacon reads
@@ -363,7 +363,7 @@ Document      → Cutover runbook (sub-page)
 ### Project page: CI pipeline revamp (Now)
 
 ```
-CI REVAMP        Now · Cobalt · Risk 🟢 · PLAT-98
+CI REVAMP        Now · Cobalt
 
 Objective     Median pipeline time under 10 min; cache hit rate above 80%.
 Context       Runner images are two years old; flaky tests erode trust.
@@ -379,7 +379,7 @@ Links         PLAT-98 · CI dashboard
 ### Project page: Access review (On Hold)
 
 ```
-ACCESS REVIEW         On Hold · Atlas · Risk 🟠 · PLAT-105
+ACCESS REVIEW         On Hold · Atlas
 
 Objective     Quarterly review of who has access to what, evidence for audit.
 Why on hold   Waiting for Vendor X's audit report and renewal terms.
@@ -393,7 +393,7 @@ Note how an `On Hold` project has **only** `Chase` tasks in Todoist, and nothing
 ### Project page: Event Bus upgrade (Next)
 
 ```
-EVENT BUS UPGRADE       Next · Atlas, Beacon · PLAT-131
+EVENT BUS UPGRADE       Next · Atlas, Beacon
 
 Objective     Upgrade the Event Bus two minor versions; adopt event contracts.
 Context       Decision of Oct 20: new services publish through the bus only.
@@ -723,7 +723,7 @@ The page dies at midnight. Nothing is migrated.
 | 08:45 | Big 3: verify rollback, book room, 1:1 with Ben | Notebook |
 | 10:00 | 1:1 with Ben | His page: NEXT items read, LOG entry added |
 | 10:45 | In the 1:1, Ben mentions pager fatigue | Notes: `Ben: pages per on-call week trending up, 11 in Sep` (tag `metric`) |
-| 13:00 | Verify rollback test: it failed | Todoist: task checked; new `Fix rollback test in staging (DB migration)`; project Risk 🟠 stays |
+| 13:00 | Verify rollback test: it failed | Todoist: task checked; new `Fix rollback test in staging (DB migration)` |
 
 ### Thursday, Oct 29
 
