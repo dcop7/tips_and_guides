@@ -937,14 +937,12 @@ There is deliberately **no Status field**. "Which notes haven't I processed?" is
 | Field | Type | Notes |
 |---|---|---|
 | Name | Title | The initiative's name, in the words you use for it: `DB migration` |
+| Check | Formula | Shows ⚠️ when `Next check` has passed and the project isn't `Done`: `if(and(!empty(prop("Next check")), prop("Next check") < now(), prop("Status") != "Done"), "⚠️", "")` [52]. Keep it right after `Name` in the main view, so a warning is the first thing you see on each row |
 | Status | Select | `Now` · `Next` · `Later` · `On Hold` · `Done` — see below |
 | Priority | Select | Optional — `P1` · `P2` · `P3`, blank by default. Mirrors Todoist's own Priority: only set when one `Now` Project is genuinely more urgent than the rest, not as a habit |
-| Target | Text | Optional — use for a meaningful target or timeframe (e.g. "2027", "Q2 2027", "Dec 2026") |
-| Next check | Date | Optional — the next date you want to *look* at this project again. Different from Target (when it should finish). See *Keeping projects visible without tasks* below |
-| Check | Formula | Shows ⚠️ when `Next check` has passed and the project isn't `Done`: `if(and(!empty(prop("Next check")), prop("Next check") < now(), prop("Status") != "Done"), "⚠️", "")` [52]. Put it as the first column of the main view |
-| Risk | Select | 🟢 · 🟠 · 🔴 |
+| Next check | Date | Optional — the next date you want to *look* at this project again. Different from Target date (when it should finish). See *Keeping projects visible without tasks* below |
+| Target date | Text | Optional — use for a meaningful target or timeframe (e.g. "2027", "Q2 2027", "Dec 2026") |
 | Team | Relation → Teams | Multi-relation for projects spanning several teams; `Org-wide` for team-agnostic ones |
-| Tracker | URL | Link to the ticketing system, if applicable |
 | Created time | Built-in | Free reference point — how long an idea sat before becoming a committed Project |
 
 **Default template — the project page skeleton.** Set this as the database's default template, so every new row starts with the same body [35]:
@@ -956,7 +954,7 @@ Assumptions    What we're taking on faith, and how to check it
 Plan           Phases as plain text — no checkboxes. The next step goes to
                Todoist only when it is actually next.
 Decisions      Dated lines — 24 Oct: chose X over Y because Z
-Links          Tracker, documents, dashboards
+Links          Ticket links (e.g. PLAT-120), documents, dashboards
 Document       A sub-page for the document being prepared, if there is one
 ```
 
@@ -982,6 +980,8 @@ Todoist holds only actions and reminders (Part 1), so a project can have no task
 |---|---|
 | **Next check** | You set it when you move a project to `Now` or `Next`, or whenever you look at it: "I want to see this again on…" |
 | **Check** (⚠️) | Appears when that date has passed and the project isn't `Done`. Nothing notifies you; the weekly review opens the database, so you see it there |
+
+**Make the whole row change colour.** A ⚠️ in one column is easy to miss; a coloured row is not. In the main view open the view settings → **Conditional color** → **New color setting**, pick the `Check` property, set the rule *is not empty* and choose a page background (light red or yellow) [53][54]. The view then shows a warning row as a full band, which is the cue that you have something to do. Colour rules belong to the view, so repeat this in any other view where you want it [53].
 
 Every ⚠️ ends in one of three ways: **set a new date**, **clear the date** (nothing to watch), or **change the status** (`On Hold` or `Done`).
 
@@ -1465,6 +1465,8 @@ Treat the optional databases there as samples of the structures in Part 9 — no
 | [50] | Notion: links and backlinks — https://www.notion.com/en-gb/help/create-links-and-backlinks | Backlinks from @-mentions |
 | [51] | How to combine databases in Notion — https://www.bardeen.ai/answers/how-to-combine-databases-in-notion | No native union |
 | [52] | Notion: intro to formulas (example: mark overdue when the date has passed and Status is not Done) — https://www.notion.com/help/formulas | The Check formula |
+| [53] | Notion: database properties, *Conditional color* (steps; applies at page level; per view; Table, Calendar, Timeline, List) — https://notion.com/help/database-properties | Colouring the row |
+| [54] | Matthias Frank: conditional colors based on formulas (Formula, Relation and Rollup properties selectable) — https://matthiasfrank.de/en/notion-updates/conditional-colors-based-on-formulas/ | Colouring by the Check formula |
 | [44] | Free task managers compared — https://super-productivity.com/blog/best-free-online-task-managers-2026/ | Free Todoist includes recurring tasks |
 
 **Background reading** (videos, read as summaries): Notion quick-capture workflow, KB Creative — https://m.youtube.com/watch?v=HzvWHZvIwPSY [37]; Thomas Frank, *The Ultimate Second Brain Setup in Notion* — https://www.recall.it/summary/thomas-frank-explains/the-ultimate-second-brain-setup-in-notion [38]; Tiago Forte's official Notion setup — https://podwise.ai/episodes/7271854 [39].
@@ -1483,6 +1485,7 @@ None of these blocks the system; each has a fallback.
 | 6 | "Move to" a different database keeps property values | Copy the title and paste it as a new row |
 | 8 | Notion search matches only whole words ("tes" did not find "test") — whether a "Title contains" view filter matches part of a word | Use whole-word titles; project names as ordinary words; filter the view by tag or team |
 | 10 | The `Check` formula (⚠️ when `Next check` has passed) works as written, including on the day itself for a date without a time | Adjust the comparison, e.g. with `dateBetween(now(), prop("Next check"), "days") > 0` to warn only after the day |
+| 11 | Conditional color accepts the `Check` formula as the property in your plan and view type, and whether it colours the whole row or can colour only the cell | If the formula is not offered, build the rule on `Next check` itself (*is before* today); colour the row only |
 | 9 | The linked-view filter on a template (Team contains the template page) works in your Notion version, and whether a "this page" filter option exists; whether existing team pages need the views copied by hand | Add the views to each team page and edit the filter once per team |
 | 7 | Whether free Todoist notifies at a task's due time (newer sources say yes, older say no) | Check in the app; rely on the *Due in 7 days* filter |
 
